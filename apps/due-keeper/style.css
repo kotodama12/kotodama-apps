@@ -1,0 +1,975 @@
+/* ========================================
+   Due Keeper
+   style.css
+======================================== */
+
+/* ---------- 基本設定 ---------- */
+
+:root {
+  --night-deep: #061727;
+  --night-main: #0b2944;
+  --night-light: #173d60;
+
+  --panel: rgba(10, 30, 48, 0.95);
+  --panel-light: rgba(21, 45, 67, 0.92);
+  --panel-border: rgba(219, 229, 237, 0.2);
+
+  --text-main: #f3eee4;
+  --text-sub: #b6c5d0;
+
+  --warm-light: #f0d9ac;
+  --warm-gold: #c8a975;
+
+  --safe: #91ad9b;
+  --near: #d0ad73;
+  --today: #c87369;
+  --expired: #96747a;
+
+  --shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  color: var(--text-main);
+  background: var(--night-deep);
+
+  font-family:
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "YuMincho",
+    "Noto Serif JP",
+    serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--warm-light);
+  outline-offset: 3px;
+}
+
+.app-container {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.app-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  width: 100%;
+  padding: 34px 5%;
+}
+
+.title-area {
+  text-shadow:
+    0 3px 15px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(0, 0, 0, 0.5);
+}
+
+.app-label,
+.section-label {
+  margin: 0 0 8px;
+
+  color: var(--warm-gold);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.app-header h1 {
+  margin: 0;
+
+  color: #fffaf0;
+
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin: 14px 0 0;
+
+  color: #eee9df;
+
+  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
+  letter-spacing: 0.08em;
+}
+
+.home-link {
+  padding: 10px 16px;
+
+  color: var(--text-main);
+  background: rgba(5, 20, 34, 0.58);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+
+  font-size: 0.78rem;
+  text-decoration: none;
+
+  backdrop-filter: blur(8px);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.home-link:hover {
+  background: rgba(22, 50, 74, 0.82);
+  border-color: rgba(243, 221, 176, 0.65);
+}
+
+
+/* ========================================
+   背景画像エリア
+======================================== */
+
+.clock-tower-section {
+  position: relative;
+
+  min-height: 590px;
+
+  background-color: #102e50;
+  background-image:
+    linear-gradient(180deg,
+      rgba(4, 17, 31, 0.06) 0%,
+      transparent 30%,
+      transparent 72%,
+      rgba(4, 16, 28, 0.38) 100%),
+    url("due-keeper-background.webp");
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  border-bottom: 1px solid rgba(215, 228, 239, 0.16);
+}
+
+/* 左上の文字を読みやすくする影 */
+
+.clock-tower-section::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(ellipse at 13% 17%,
+      rgba(2, 13, 25, 0.54) 0%,
+      rgba(3, 16, 28, 0.25) 29%,
+      transparent 54%);
+
+  pointer-events: none;
+}
+
+/* 背景画像の下端を自然につなぐ */
+
+.clock-tower-section::after {
+  content: "";
+
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 100px;
+
+  background:
+    linear-gradient(180deg,
+      transparent 0%,
+      rgba(6, 23, 39, 0.9) 100%);
+
+  pointer-events: none;
+}
+
+
+/* ---------- CSSで作った旧時計塔を非表示 ---------- */
+
+.starry-sky,
+.clock-tower,
+.deadline-ripple {
+  display: none;
+}
+
+
+/* ========================================
+   共通セクション
+======================================== */
+
+.priority-section,
+.add-button-section,
+.all-deadlines-section {
+  position: relative;
+  z-index: 10;
+}
+
+.priority-section {
+  padding: 42px 5% 15px;
+
+  background:
+    linear-gradient(180deg,
+      rgba(6, 23, 39, 0.99),
+      rgba(9, 29, 48, 0.99));
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  width: min(1120px, 100%);
+  margin: 0 auto 24px;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+.priority-description,
+.deadline-count {
+  margin: 0;
+
+  color: var(--text-sub);
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-size: 0.78rem;
+}
+
+
+/* ========================================
+   期限カード
+======================================== */
+
+.priority-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.deadline-card {
+  position: relative;
+
+  min-height: 185px;
+  padding: 27px 28px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(145deg,
+      rgba(27, 50, 71, 0.94),
+      rgba(13, 31, 49, 0.98));
+
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.24);
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.deadline-card:hover {
+  border-color: rgba(238, 224, 195, 0.38);
+  transform: translateY(-3px);
+}
+
+.deadline-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--safe);
+}
+
+.deadline-card.is-near::before {
+  background: var(--near);
+}
+
+.deadline-card.is-today {
+  background:
+    linear-gradient(145deg,
+      rgba(73, 53, 55, 0.9),
+      rgba(29, 30, 41, 0.98));
+
+  border-color: rgba(200, 115, 105, 0.58);
+
+  animation:
+    gentleWarning 3.2s ease-in-out infinite;
+}
+
+.deadline-card.is-today::before {
+  background: var(--today);
+}
+
+.deadline-card.is-expired::before {
+  background: var(--expired);
+}
+
+@keyframes gentleWarning {
+
+  0%,
+  100% {
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.24),
+      0 0 0 rgba(200, 115, 105, 0);
+  }
+
+  50% {
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.24),
+      0 0 24px rgba(200, 115, 105, 0.16);
+  }
+}
+
+.card-category {
+  margin: 0 0 13px;
+
+  color: var(--warm-gold);
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.card-title {
+  margin: 0 0 21px;
+
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.remaining-days {
+  margin: 0;
+
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+.remaining-days strong {
+  margin: 0 5px;
+
+  color: var(--text-main);
+
+  font-family:
+    Georgia,
+    serif;
+
+  font-size: 2.8rem;
+  font-weight: 400;
+}
+
+.is-today .remaining-days,
+.is-today .remaining-days strong {
+  color: var(--today);
+}
+
+.is-expired .remaining-days,
+.is-expired .remaining-days strong {
+  color: #aa9298;
+}
+
+
+/* ========================================
+   空のメッセージ
+======================================== */
+
+.empty-message {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 38px 20px;
+
+  color: var(--text-sub);
+  text-align: center;
+
+  background: rgba(8, 25, 42, 0.55);
+
+  border: 1px dashed rgba(220, 230, 238, 0.2);
+  border-radius: 10px;
+}
+
+.empty-message p {
+  margin: 4px 0;
+}
+
+
+/* ========================================
+   登録ボタン
+======================================== */
+
+.add-button-section {
+  padding: 26px 5% 48px;
+
+  background: rgba(9, 29, 48, 0.99);
+
+  text-align: center;
+}
+
+.open-form-button {
+  min-width: min(100%, 390px);
+  padding: 15px 26px;
+
+  color: #efe5d0;
+
+  background:
+    linear-gradient(135deg,
+      rgba(36, 61, 83, 0.98),
+      rgba(21, 42, 61, 0.98));
+
+  border: 1px solid rgba(222, 211, 188, 0.42);
+  border-radius: 9px;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.2);
+
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.open-form-button:hover {
+  background:
+    linear-gradient(135deg,
+      rgba(48, 77, 102, 0.98),
+      rgba(27, 50, 71, 0.98));
+
+  border-color: rgba(243, 221, 176, 0.65);
+
+  transform: translateY(-2px);
+}
+
+.open-form-button span {
+  margin-right: 7px;
+
+  color: var(--warm-light);
+  font-size: 1.3rem;
+}
+
+
+/* ========================================
+   すべての期限
+======================================== */
+
+.all-deadlines-section {
+  min-height: 300px;
+  padding: 48px 5% 90px;
+
+  background:
+    linear-gradient(180deg,
+      #0a2138,
+      #061521);
+}
+
+.filter-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  width: min(1120px, 100%);
+  margin: 0 auto 20px;
+
+  color: var(--text-sub);
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-size: 0.78rem;
+}
+
+.filter-area select {
+  padding: 8px 30px 8px 12px;
+
+  color: var(--text-main);
+  background: #132d46;
+
+  border: 1px solid rgba(221, 231, 238, 0.2);
+  border-radius: 7px;
+}
+
+.all-deadline-list {
+  display: grid;
+  gap: 12px;
+
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.deadline-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(160px, 1.5fr) minmax(100px, 0.7fr) minmax(120px, 0.8fr) auto;
+
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px 20px;
+
+  background: rgba(21, 44, 65, 0.74);
+
+  border: 1px solid rgba(218, 229, 238, 0.14);
+  border-radius: 9px;
+}
+
+.deadline-row-title {
+  margin: 0 0 5px;
+
+  font-size: 1rem;
+}
+
+.deadline-row-category,
+.deadline-row-date,
+.deadline-row-remaining {
+  margin: 0;
+
+  color: var(--text-sub);
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-size: 0.78rem;
+}
+
+.deadline-row-remaining {
+  color: var(--near);
+  font-size: 0.88rem;
+}
+
+.row-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button,
+.row-delete-button {
+  padding: 7px 11px;
+
+  color: var(--text-sub);
+  background: transparent;
+
+  border: 1px solid rgba(219, 229, 237, 0.18);
+  border-radius: 6px;
+}
+
+.edit-button:hover {
+  color: var(--text-main);
+  border-color: rgba(243, 221, 176, 0.45);
+}
+
+.row-delete-button:hover {
+  color: #e3a19a;
+  border-color: rgba(200, 117, 108, 0.48);
+}
+
+
+/* ========================================
+   登録画面・削除確認画面
+======================================== */
+
+.deadline-dialog,
+.delete-dialog {
+  width: min(92%, 570px);
+  max-height: 88vh;
+  padding: 0;
+
+  color: var(--text-main);
+
+  background:
+    linear-gradient(145deg,
+      #142f49,
+      #0a1e31);
+
+  border: 1px solid rgba(235, 225, 203, 0.3);
+  border-radius: 14px;
+
+  box-shadow: var(--shadow);
+}
+
+.deadline-dialog::backdrop,
+.delete-dialog::backdrop {
+  background: rgba(2, 9, 16, 0.78);
+
+  backdrop-filter: blur(5px);
+}
+
+.dialog-content {
+  max-height: 88vh;
+  padding: 29px;
+
+  overflow-y: auto;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 27px;
+}
+
+.dialog-header h2,
+.delete-dialog h2 {
+  margin: 0;
+
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.close-form-button {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  color: var(--text-sub);
+  background: transparent;
+
+  border: 1px solid rgba(224, 233, 240, 0.2);
+  border-radius: 50%;
+
+  font-size: 1.25rem;
+}
+
+.close-form-button:hover {
+  color: var(--text-main);
+  border-color: rgba(243, 221, 176, 0.5);
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #e6e2da;
+
+  font-family:
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+
+  font-size: 0.82rem;
+}
+
+.required-label,
+.optional-label {
+  margin-left: 5px;
+
+  font-size: 0.65rem;
+}
+
+.required-label {
+  color: #da948b;
+}
+
+.optional-label {
+  color: #889cab;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 13px;
+
+  color: var(--text-main);
+  background: rgba(5, 20, 34, 0.75);
+
+  border: 1px solid rgba(220, 230, 237, 0.2);
+  border-radius: 7px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #75899a;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+
+  margin-top: 28px;
+}
+
+.cancel-button,
+.save-button,
+.delete-button {
+  padding: 11px 18px;
+
+  border-radius: 7px;
+}
+
+.cancel-button {
+  color: var(--text-sub);
+  background: transparent;
+
+  border: 1px solid rgba(220, 230, 238, 0.2);
+}
+
+.save-button {
+  color: #142131;
+  background: #dbc69c;
+
+  border: 1px solid #eadbbd;
+}
+
+.save-button:hover {
+  background: #ead9b6;
+}
+
+.delete-button {
+  color: #fff1ed;
+  background: #9e554f;
+
+  border: 1px solid #bd7068;
+}
+
+.delete-dialog-content {
+  padding: 30px;
+}
+
+.delete-dialog-content p {
+  color: var(--text-sub);
+}
+
+
+/* ========================================
+   スマートフォン
+======================================== */
+
+@media (max-width: 760px) {
+  .app-header {
+    padding: 21px 17px;
+  }
+
+  .app-label {
+    margin-bottom: 5px;
+  }
+
+  .app-header h1 {
+    font-size: 2.45rem;
+  }
+
+  .subtitle {
+    max-width: 225px;
+    margin-top: 9px;
+
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .home-link {
+    padding: 7px 10px;
+
+    font-size: 0.64rem;
+  }
+
+  .clock-tower-section {
+    min-height: 520px;
+
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .clock-tower-section::before {
+    background:
+      linear-gradient(180deg,
+        rgba(3, 15, 27, 0.48) 0%,
+        transparent 42%);
+  }
+
+  .priority-section {
+    padding: 34px 18px 12px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .priority-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .deadline-card {
+    min-height: 145px;
+    padding: 22px;
+  }
+
+  .card-title {
+    margin-bottom: 15px;
+  }
+
+  .remaining-days strong {
+    font-size: 2.25rem;
+  }
+
+  .add-button-section {
+    padding: 20px 18px 38px;
+  }
+
+  .all-deadlines-section {
+    padding: 40px 18px 70px;
+  }
+
+  .filter-area {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .deadline-row {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .row-buttons {
+    justify-content: flex-end;
+
+    margin-top: 5px;
+  }
+
+  .dialog-content,
+  .delete-dialog-content {
+    padding: 23px 20px;
+  }
+}
+
+
+/* ========================================
+   小さいスマートフォン
+======================================== */
+
+@media (max-width: 430px) {
+  .clock-tower-section {
+    min-height: 500px;
+
+    /*
+      横長画像の中央を表示することで、
+      スマホでも時計塔が画面内に残ります。
+    */
+    background-position: 50% center;
+  }
+
+  .app-header h1 {
+    font-size: 2.15rem;
+  }
+
+  .subtitle {
+    max-width: 190px;
+
+    font-size: 0.7rem;
+  }
+
+  .home-link {
+    max-width: 100px;
+
+    text-align: center;
+    line-height: 1.4;
+  }
+}
+
+
+/* ========================================
+   動きを減らす設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

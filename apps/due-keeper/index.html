@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="家電の保証、サブスク、食品、書類など、暮らしのさまざまな期限をまとめて管理するアプリ。">
+
+  <title>Due Keeper | Kotodama Apps</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="title-area">
+        <p class="app-label">KOTODAMA APPS</p>
+
+        <h1>Due Keeper</h1>
+
+        <p class="subtitle">
+          暮らしの期限を、時計塔が見守ります
+        </p>
+      </div>
+
+      <a class="home-link" href="../../index.html">
+        Kotodama Appsへ戻る
+      </a>
+    </header>
+
+    <main>
+
+      <!-- 時計塔エリア -->
+      <section class="clock-tower-section" aria-label="時計塔">
+        <div class="starry-sky" aria-hidden="true">
+          <span class="star star-1"></span>
+          <span class="star star-2"></span>
+          <span class="star star-3"></span>
+          <span class="star star-4"></span>
+          <span class="star star-5"></span>
+          <span class="star star-6"></span>
+          <span class="star star-7"></span>
+          <span class="star star-8"></span>
+        </div>
+
+        <div class="clock-tower" aria-hidden="true">
+          <div class="tower-spire"></div>
+
+          <div class="tower-top">
+            <span class="tower-window top-window"></span>
+          </div>
+
+          <div class="clock-section">
+            <div class="clock-face">
+              <span class="clock-number number-12">XII</span>
+              <span class="clock-number number-3">III</span>
+              <span class="clock-number number-6">VI</span>
+              <span class="clock-number number-9">IX</span>
+
+              <span class="clock-hand hour-hand"></span>
+              <span class="clock-hand minute-hand"></span>
+              <span class="clock-center"></span>
+            </div>
+          </div>
+
+          <div class="tower-body">
+            <span class="tower-window window-1"></span>
+            <span class="tower-window window-2"></span>
+            <span class="tower-window window-3"></span>
+          </div>
+
+          <div class="tower-base"></div>
+        </div>
+
+        <div id="deadlineRipple" class="deadline-ripple" aria-hidden="true"></div>
+      </section>
+
+      <!-- 期限が近い3件 -->
+      <section class="priority-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">NEAREST DEADLINES</p>
+            <h2>期限が近いもの</h2>
+          </div>
+
+          <p class="priority-description">
+            期限が近い3件を表示しています
+          </p>
+        </div>
+
+        <div id="priorityList" class="priority-list" aria-live="polite">
+          <!-- JavaScriptで期限カードを表示します -->
+        </div>
+
+        <div id="emptyPriority" class="empty-message">
+          <p>まだ時計はセットされていません。</p>
+          <p>最初の期限を登録してみましょう。</p>
+        </div>
+      </section>
+
+      <!-- 新規登録ボタン -->
+      <section class="add-button-section">
+        <button id="openFormButton" class="open-form-button" type="button">
+          <span aria-hidden="true">＋</span>
+          新しい時計をセット
+        </button>
+      </section>
+
+      <!-- すべての期限 -->
+      <section class="all-deadlines-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">ALL CLOCKS</p>
+            <h2>見守り中の期限</h2>
+          </div>
+
+          <p id="deadlineCount" class="deadline-count">
+            0件
+          </p>
+        </div>
+
+        <div class="filter-area">
+          <label for="categoryFilter">
+            カテゴリー
+          </label>
+
+          <select id="categoryFilter">
+            <option value="all">すべて</option>
+            <option value="warranty">保証</option>
+            <option value="subscription">サブスク</option>
+            <option value="food">食品・薬</option>
+            <option value="document">書類・更新</option>
+            <option value="vehicle">車・保険</option>
+            <option value="coupon">クーポン・ポイント</option>
+            <option value="rental">レンタル・返却</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div id="allDeadlineList" class="all-deadline-list" aria-live="polite">
+          <!-- JavaScriptで登録済みの期限を表示します -->
+        </div>
+
+        <div id="emptyAllDeadlines" class="empty-message">
+          <p>見守り中の期限はありません。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 期限登録画面 -->
+  <dialog id="deadlineDialog" class="deadline-dialog">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div>
+          <p class="section-label">SET A NEW CLOCK</p>
+          <h2>新しい時計をセット</h2>
+        </div>
+
+        <button id="closeFormButton" class="close-form-button" type="button" aria-label="登録画面を閉じる">
+          ×
+        </button>
+      </div>
+
+      <form id="deadlineForm">
+        <div class="form-group">
+          <label for="itemName">
+            名前
+            <span class="required-label">必須</span>
+          </label>
+
+          <input id="itemName" name="itemName" type="text" maxlength="50" placeholder="例：冷蔵庫の保証" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">
+            カテゴリー
+            <span class="required-label">必須</span>
+          </label>
+
+          <select id="category" name="category" required>
+            <option value="">選択してください</option>
+            <option value="warranty">保証</option>
+            <option value="subscription">サブスク</option>
+            <option value="food">食品・薬</option>
+            <option value="document">書類・更新</option>
+            <option value="vehicle">車・保険</option>
+            <option value="coupon">クーポン・ポイント</option>
+            <option value="rental">レンタル・返却</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="deadlineDate">
+            期限日
+            <span class="required-label">必須</span>
+          </label>
+
+          <input id="deadlineDate" name="deadlineDate" type="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="notificationDays">
+            何日前から知らせますか？
+          </label>
+
+          <select id="notificationDays" name="notificationDays">
+            <option value="1">1日前</option>
+            <option value="3">3日前</option>
+            <option value="7" selected>7日前</option>
+            <option value="14">14日前</option>
+            <option value="30">30日前</option>
+            <option value="60">60日前</option>
+            <option value="90">90日前</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="memo">
+            メモ
+            <span class="optional-label">任意</span>
+          </label>
+
+          <textarea id="memo" name="memo" rows="4" maxlength="200" placeholder="購入店、契約内容、解約方法など"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="cancelButton" class="cancel-button" type="button">
+            キャンセル
+          </button>
+
+          <button class="save-button" type="submit">
+            この時計をセット
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 削除確認画面 -->
+  <dialog id="deleteDialog" class="delete-dialog">
+    <div class="delete-dialog-content">
+      <h2>この時計を外しますか？</h2>
+
+      <p id="deleteTargetName"></p>
+
+      <div class="form-actions">
+        <button id="cancelDeleteButton" class="cancel-button" type="button">
+          キャンセル
+        </button>
+
+        <button id="confirmDeleteButton" class="delete-button" type="button">
+          削除する
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -177,7 +177,7 @@ a:focus-visible {
 .clock-tower-section {
   position: relative;
 
-  min-height: 590px;
+  aspect-ratio: 1672 / 941;
 
   background-color: #102e50;
   background-image:
@@ -190,7 +190,7 @@ a:focus-visible {
 
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover;
+  background-size: auto 100%;
 
   border-bottom: 1px solid rgba(215, 228, 239, 0.16);
 }
@@ -853,10 +853,11 @@ a:focus-visible {
   }
 
   .clock-tower-section {
+    aspect-ratio: auto;
     min-height: 520px;
 
     background-position: center center;
-    background-size: cover;
+    background-size: auto 100%;
   }
 
   .clock-tower-section::before {
@@ -971,5 +972,314 @@ a:focus-visible {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+[hidden] {
+  display: none !important
+}
+
+.storage-note {
+  max-width: 1120px;
+  margin: 0 auto 18px;
+  color: var(--text-sub);
+  font-size: .8rem
+}
+
+.deadline-card,
+.deadline-row,
+#deleteTargetName {
+  overflow-wrap: anywhere;
+  min-width: 0
+}
+
+.memo {
+  white-space: pre-wrap;
+  font-size: .85rem;
+  margin: .5rem 0 0;
+  color: var(--text-sub)
+}
+
+.deadline-row-remaining {
+  color: var(--safe)
+}
+
+.is-near .deadline-row-remaining {
+  color: var(--warm-light)
+}
+
+.is-expired .deadline-row-remaining,
+.is-today .deadline-row-remaining {
+  color: #ffafa4
+}
+
+.row-buttons button {
+  min-height: 44px
+}
+
+.form-group input {
+  min-width: 0;
+  box-sizing: border-box
+}
+
+/* E: スマートフォンでは見出しと時計塔の領域を分ける */
+@media (max-width: 760px),
+(max-height: 500px) and (max-width: 960px) {
+  .app-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 16px 5% 13px;
+    background: linear-gradient(115deg, #061729, #13304a);
+    border-bottom: 1px solid #e6cd952b;
+  }
+
+  .title-area {
+    display: contents
+  }
+
+  .app-label {
+    grid-column: 1;
+    margin: 0;
+    font-size: .64rem;
+    letter-spacing: .16em
+  }
+
+  .app-header h1 {
+    grid-column: 1;
+    font-size: clamp(1.65rem, 8.2vw, 2.6rem);
+    overflow-wrap: anywhere
+  }
+
+  .subtitle {
+    grid-column: 1/-1;
+    max-width: none;
+    margin: 0;
+    font-size: .78rem;
+    line-height: 1.55;
+    letter-spacing: .04em
+  }
+
+  .home-link {
+    grid-column: 2;
+    grid-row: 1/3;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    max-width: 100px;
+    padding: 6px 9px;
+    font-size: .75rem;
+    text-align: center;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .clock-tower-section {
+    aspect-ratio: auto;
+    min-height: 56.3vw;
+    height: 440px;
+    height: clamp(335px, 52svh, 540px);
+  }
+
+  .clock-tower-section>select {
+    width: 116px;
+    height: 44px;
+    bottom: 12px !important;
+    padding: 6px 8px !important;
+  }
+
+  #dkStatus {
+    bottom: 12px !important;
+    max-width: calc(90% - 124px) !important;
+    padding: 6px 9px !important;
+    text-align: center;
+    text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .priority-section {
+    padding: 24px 5% 8px
+  }
+
+  .section-heading {
+    margin-bottom: 16px;
+    gap: 6px
+  }
+
+  .section-heading h2 {
+    font-size: 1.5rem
+  }
+
+  .priority-list,
+  .all-deadline-list,
+  .deadline-row {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .deadline-card {
+    padding: 16px 17px;
+    min-height: 0
+  }
+
+  .card-category {
+    margin-bottom: 5px;
+    font-size: .78rem
+  }
+
+  .card-title {
+    margin-bottom: 8px;
+    font-size: 1.14rem
+  }
+
+  .remaining-days strong {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+    margin: 0
+  }
+
+  .remaining-days {
+    margin-bottom: 4px
+  }
+
+  .add-button-section {
+    padding: 16px 5% 26px
+  }
+
+  .open-form-button {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 8px;
+    font-size: 1rem
+  }
+
+  .all-deadlines-section {
+    padding: 28px 5% calc(36px + env(safe-area-inset-bottom))
+  }
+
+  .deadline-row {
+    padding: 16px;
+    gap: 7px
+  }
+
+  .deadline-row>* {
+    min-width: 0
+  }
+
+  .deadline-row-date,
+  .deadline-row-category,
+  .memo,
+  .storage-note {
+    font-size: .875rem;
+    line-height: 1.6
+  }
+
+  .deadline-row-remaining {
+    font-size: 1rem
+  }
+
+  .row-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+
+  .row-buttons button,
+  .form-actions button,
+  #deadlineForm button,
+  .filter-area select {
+    min-height: 46px
+  }
+
+  .filter-area select,
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  .form-group input[type=date] {
+    display: block;
+    appearance: none;
+    line-height: 1.4
+  }
+
+  .deadline-dialog,
+  .delete-dialog {
+    width: min(94vw, 540px);
+    max-height: 90vh;
+    max-height: 90dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dialog-content,
+  .delete-dialog-content {
+    max-height: none;
+    overflow: visible;
+    padding: 18px 16px
+  }
+
+  .dialog-header {
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 18px
+  }
+
+  .dialog-header h2,
+  .delete-dialog h2 {
+    font-size: 1.2rem;
+    line-height: 1.4
+  }
+
+  .close-form-button {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px
+  }
+
+  .form-actions {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 8px;
+    margin-top: 16px
+  }
+
+  .form-actions button {
+    padding: 10px 3px;
+    font-size: .875rem
+  }
+
+  .form-group {
+    margin-bottom: 15px
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden
+  }
+}
+
+@media (max-width:359px) {
+  .form-actions {
+    grid-template-columns: 1fr
+  }
+
+  .home-link {
+    max-width: 90px
+  }
+}
+
+@media (orientation:landscape) and (max-height:500px) and (max-width:960px) {
+  .clock-tower-section {
+    height: 56.3vw;
+    min-height: 280px
+  }
+
+  .app-header {
+    padding-block: 10px
   }
 }

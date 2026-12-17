@@ -1,5 +1,13 @@
 const APPS = [
   {
+    name: "Due Keeper",
+    description: "幻想的な時計塔が、家電の保証やサブスク、免許証など暮らしの期限を見守るアプリ。",
+    category: "生活",
+    icon: "🕰️",
+    url: "apps/due-keeper/",
+    date: "2026/12/17"
+  },
+  {
     name: "Place Keeper",
     description: "普段と違う場所に置いた物を写真や場所と一緒に記録して、あとから探せるアプリ。",
     category: "生活",

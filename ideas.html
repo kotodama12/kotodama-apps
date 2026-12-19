@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kotodama Appsに追加して欲しいアプリのアイデアを募集します。">
+  <title>アイデアを投稿する | Kotodama Apps</title>
+  <link rel="icon" href="favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ideas.css">
+  <script src="ideas-api.js" defer></script>
+  <script src="ideas.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header ideas-header">
+    <a class="logo" href="index.html">Kotodama Apps</a>
+    <nav aria-label="ナビゲーション">
+      <a href="index.html">← ホームに戻る</a>
+    </nav>
+  </header>
+
+  <section class="ideas-hero" aria-labelledby="ideasTitle">
+    <div class="ideas-hero__icon" aria-hidden="true">🌱</div>
+    <h1 id="ideasTitle">あなたのアイデアを<br>聞かせてください。</h1>
+    <p>「こんなアプリがあったら便利なのに」<br>そんな日常の小さな思いつきから、新しいアプリが生まれます。</p>
+  </section>
+
+  <main class="ideas-main">
+    <section class="ideas-card" aria-labelledby="ideaFormTitle">
+      <h2 id="ideaFormTitle">新しいアイデア</h2>
+      <p class="ideas-intro" id="ideaFormIntro">ニックネームと、欲しいアプリの内容を入力してください。</p>
+      <p class="ideas-notice" id="ideaPageNotice" role="status" hidden></p>
+
+      <form id="ideaForm" method="post">
+        <div class="ideas-field">
+          <div class="ideas-label-row">
+            <label for="ideaNickname">ニックネーム <span class="ideas-required">必須</span></label>
+            <span class="ideas-count" id="nicknameCount">0 / 20</span>
+          </div>
+          <input id="ideaNickname" type="text" name="nickname" maxlength="20"
+            placeholder="例：Sora" required autocomplete="nickname" aria-describedby="nicknameHelp">
+          <p class="ideas-help" id="nicknameHelp">本名などの個人情報は入力しないでください。</p>
+        </div>
+
+        <div class="ideas-field">
+          <div class="ideas-label-row">
+            <label for="ideaMessage">追加して欲しいアプリ <span class="ideas-required">必須</span></label>
+            <span class="ideas-count" id="messageCount">0 / 300</span>
+          </div>
+          <textarea id="ideaMessage" name="message" rows="6" maxlength="300" required
+            placeholder="例：旅行前に持ち物をチェックできるアプリが欲しいです。"
+            aria-describedby="messageHelp"></textarea>
+          <p class="ideas-help" id="messageHelp">どんな場面で使いたいかも教えてもらえると嬉しいです。</p>
+        </div>
+
+        <div class="ideas-privacy">
+          <strong>投稿について</strong>
+          <p>ニックネーム・アイデア・投稿日時は公開されます。個人情報は入力しないでください。新規投稿は日本時間で1日1回まで。投稿したブラウザから内容を修正できます。</p>
+        </div>
+
+        <p id="ideaFormError" class="ideas-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn primary ideas-submit" id="reviewButton" disabled>
+          投稿内容を確認する
+        </button>
+        <p class="ideas-dev-note">このブラウザの保存データを消すと、過去の投稿を編集できなくなります。</p>
+        <noscript><p>確認機能を利用するにはJavaScriptを有効にしてください。</p></noscript>
+      </form>
+
+      <section id="ideaReview" class="ideas-review" hidden aria-labelledby="reviewTitle">
+        <h3 id="reviewTitle" tabindex="-1">投稿内容の確認</h3>
+        <p class="ideas-intro">ホーム画面に表示されるイメージです。</p>
+        <article class="idea-chat__post ideas-preview-post">
+          <div class="idea-chat__meta">
+            <span id="reviewNickname" class="idea-chat__nickname"></span>
+            <span class="ideas-preview-time">投稿日時は保存時に自動記録</span>
+          </div>
+          <p id="reviewMessage" class="idea-chat__message"></p>
+        </article>
+        <p class="ideas-error" id="ideaSendError" role="alert" hidden></p>
+        <p class="ideas-dev-note" id="ideaSendStatus" role="status">確認してから投稿してください。</p>
+        <div class="ideas-review-actions">
+          <button type="button" class="btn ideas-edit" id="editIdeaButton">入力内容を修正する</button>
+          <button type="button" class="btn primary" id="sendIdeaButton">投稿する</button>
+        </div>
+      </section>
+
+      <section id="ideaSuccess" hidden aria-labelledby="ideaSuccessTitle">
+        <h3 id="ideaSuccessTitle" tabindex="-1">投稿が完了しました！</h3>
+        <p id="ideaSuccessMessage" class="ideas-intro"></p>
+        <div class="ideas-review-actions">
+          <a class="btn ideas-edit" id="ideaSuccessEdit" href="ideas.html">投稿を修正する</a>
+          <a class="btn primary" href="index.html">ホームに戻る</a>
+        </div>
+      </section>
+    </section>
+
+    <section class="ideas-card ideas-history" aria-labelledby="ownIdeasTitle">
+      <h2 id="ownIdeasTitle">自分の投稿</h2>
+      <p class="ideas-intro">このブラウザで投稿したアイデアを修正できます。</p>
+      <div id="ownIdeasList"></div>
+    </section>
+  </main>
+
+  <footer><p>© 2026 Kotodama Apps</p></footer>
+</body>
+
+</html>

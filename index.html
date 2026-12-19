@@ -47,6 +47,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="ideas.css" />
 </head>
 
 <body>
@@ -62,20 +63,48 @@
   </header>
 
   <section class="hero">
-    <p class="badge" id="siteBadge"></p>
+    <div class="hero-layout">
+      <div class="hero-content">
+        <p class="badge" id="siteBadge"></p>
 
-    <h1 id="siteSlogan"></h1>
+        <h1 id="siteSlogan"></h1>
 
-    <p class="lead" id="siteDescription"></p>
+        <p class="lead" id="siteDescription"></p>
 
-    <div class="hero-buttons">
-      <a href="#apps" class="btn primary">
-        アプリを見る
-      </a>
+        <div class="hero-buttons">
+          <a href="#apps" class="btn primary">
+            アプリを見る
+          </a>
 
-      <button type="button" class="btn secondary" id="randomBtn">
-        ランダムで探す
-      </button>
+          <button type="button" class="btn secondary" id="randomBtn">
+            ランダムで探す
+          </button>
+        </div>
+      </div>
+
+      <!-- 意見募集チャット -->
+      <aside class="idea-chat" aria-labelledby="ideaChatTitle">
+        <div class="idea-chat__heading">
+          <h2 id="ideaChatTitle">🌱 みんなのアイデア</h2>
+          <span class="idea-chat__live" id="ideaChatCount"></span>
+        </div>
+
+        <p class="idea-chat__description">
+          こんなアプリが欲しい！という声を募集します。
+        </p>
+
+        <div class="idea-chat__list" id="ideaChatList" role="list"
+          aria-label="新着のアプリアイデア" tabindex="0">
+          <p class="idea-chat__state" role="status">投稿を読み込んでいます…</p>
+        </div>
+        <div class="idea-chat__actions">
+          <a class="btn primary idea-chat__submit" href="ideas.html">
+            ＋ アイデアを投稿する
+          </a>
+          <button type="button" class="idea-chat__refresh" id="ideaChatRefresh">更新する</button>
+        </div>
+        <p class="idea-chat__note" id="ideaChatStatus" role="status">新規投稿は1日1回です。</p>
+      </aside>
     </div>
   </section>
 
@@ -185,6 +214,8 @@
   <script src="config.js"></script>
   <script src="apps.js"></script>
   <script src="script.js"></script>
+  <script src="ideas-api.js"></script>
+  <script src="ideas-home.js"></script>
 
 </body>
 

@@ -1,0 +1,303 @@
+/* =========================
+   意見登録ページ
+========================= */
+
+.ideas-hero {
+  padding: 46px 20px 56px;
+  background:
+    radial-gradient(circle at top left, #ffdc8a, transparent 35%),
+    linear-gradient(135deg, #202020, #444);
+  color: #fff;
+  text-align: center;
+}
+
+.ideas-hero__icon {
+  font-size: 38px;
+  line-height: 1.2;
+}
+
+.ideas-hero h1 {
+  margin: 12px auto 16px;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.4;
+}
+
+.ideas-hero p {
+  margin: 0;
+  color: #f2f2f2;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ideas-main {
+  max-width: 700px;
+  margin: -24px auto 0;
+  padding: 0 18px 20px;
+  position: relative;
+}
+
+.ideas-card {
+  padding: 30px;
+  background: #fffdf8;
+  border: 1px solid #eee7d9;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.ideas-card h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.ideas-intro {
+  margin: 0 0 22px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ideas-field {
+  margin-bottom: 24px;
+}
+
+.ideas-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.ideas-label-row label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ideas-required {
+  margin-left: 4px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: #785315;
+  background: #fff0cf;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ideas-count,
+.ideas-help {
+  color: #716b60;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ideas-field input,
+.ideas-field textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  color: #222;
+  background: #fff;
+  border: 1px solid #d9d3c7;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.ideas-field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.ideas-field input:focus,
+.ideas-field textarea:focus {
+  border-color: #a87d2d;
+  outline: 2px solid #e9c67f;
+  outline-offset: 1px;
+}
+
+.ideas-help {
+  margin: 6px 0 0;
+}
+
+.ideas-privacy {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: #f3f0e7;
+  color: #554e40;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ideas-privacy p {
+  margin: 5px 0 0;
+}
+
+.ideas-submit {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+
+.ideas-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ideas-error {
+  color: #962b22;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ideas-dev-note {
+  margin: 12px 0 0;
+  color: #716b60;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.ideas-review h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.ideas-preview-post {
+  padding: 16px;
+}
+
+.ideas-preview-post .idea-chat__message {
+  font-size: 15px;
+}
+
+.ideas-preview-time {
+  color: #716b60;
+  font-size: 11px;
+}
+
+.ideas-review-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.ideas-edit {
+  background: #ece8dd;
+  color: #333;
+}
+
+.ideas-card [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .ideas-header {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .ideas-hero {
+    padding: 34px 16px 50px;
+  }
+
+  .ideas-card {
+    padding: 20px;
+  }
+
+  .ideas-review-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ideas-label-row label {
+    font-size: 14px;
+  }
+}
+
+/* TASK D：公開投稿・編集 */
+.idea-chat__live {
+  color: #716b60;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.idea-chat__state {
+  margin: auto;
+  padding: 12px;
+  color: #666;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.idea-chat__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.idea-chat__refresh {
+  align-self: center;
+  border: 0;
+  background: transparent;
+  color: #476c4e;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.idea-chat__refresh:disabled { cursor: wait; opacity: 0.65; }
+
+.idea-chat__post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #716b60;
+}
+
+.idea-chat__edit-link {
+  color: #476c4e;
+  font-weight: 700;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+.ideas-notice {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f3f0e7;
+  color: #554e40;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ideas-history {
+  margin-top: 20px;
+}
+
+.ideas-history .idea-chat__post {
+  margin-top: 8px;
+}
+
+.ideas-history .idea-chat__list {
+  height: auto;
+  max-height: 380px;
+}
+
+.ideas-review-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
